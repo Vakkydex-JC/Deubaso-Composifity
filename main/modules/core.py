@@ -1,6 +1,6 @@
 # Deubaso Composifity: core
-# Developer: Dinger_JC
-# Project: https://github.com/Dinger-JC/Deubaso-Composifity
+# Developer: Vakkydex_JC
+# Project: https://github.com/Vakkydex-JC/Deubaso-Composifity
 # Telegram channel: https://t.me/Jitus_Circus
 
 
@@ -478,9 +478,9 @@ class CORE:
             return
 
         if self.site is None:
-            self.signals.signal_status.emit('warning', f'Downloads are only available from {placeholder}')
+            self.signals.signal_status.emit('warning', f'Downloads are only available from supported sites')
             self.signals.signal_preview.emit(str(files['assets']['images']['png']['preview']))
-            log.warning(f'Downloads are only available from {placeholder}')
+            log.warning(f'Downloads are only available from supported sites')
             return
 
         self.Get_Title()

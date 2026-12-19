@@ -1,6 +1,6 @@
 # Deubaso Composifity: info
-# Developer: Dinger_JC
-# Project: https://github.com/Dinger-JC/Deubaso-Composifity
+# Developer: Vakkydex_JC
+# Project: https://github.com/Vakkydex-JC/Deubaso-Composifity
 # Telegram channel: https://t.me/Jitus_Circus
 
 
@@ -37,7 +37,7 @@ class INFO():
         ''')
 
         text = (
-            'Deubaso Composifity is Copyright © 2026 by Dinger_JC, All rights reserved'
+            'Deubaso Composifity is Copyright© 2026 by Vakkydex_JC, All rights reserved'
             '\n\nThis is a modern app for downloading videos from 18+ websites. It downloads videos and previews in the best quality.'
             '\n\nYou have the right to use and make unlimited copies of this application. The author does not provide or imply any guarantees. The author is not responsible for data loss, damages, loss of profits, or any other type of loss resulting from the use or inability to use this application.'
             '\n\nAny suggestions, requests, or comments are welcome!'

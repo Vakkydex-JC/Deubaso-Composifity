@@ -1,6 +1,6 @@
 # Deubaso Composifity: logger
-# Developer: Dinger_JC
-# Project: https://github.com/Dinger-JC/Deubaso-Composifity
+# Developer: Vakkydex_JC
+# Project: https://github.com/Vakkydex-JC/Deubaso-Composifity
 # Telegram channel: https://t.me/Jitus_Circus
 
 

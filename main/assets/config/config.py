@@ -1,6 +1,6 @@
 # Deubaso Composifity: config
-# Developer: Dinger_JC
-# Project: https://github.com/Dinger-JC/Deubaso-Composifity
+# Developer: Vakkydex_JC
+# Project: https://github.com/Vakkydex-JC/Deubaso-Composifity
 # Telegram channel: https://t.me/Jitus_Circus
 
 
@@ -45,6 +45,7 @@ files = {
         },
         'images': {
             'png': {
+                'logo': bundle / 'assets' / 'images' / 'png' / 'logo.png',
                 'preview': bundle / 'assets' / 'images' / 'png' / 'preview.png'
             },
             'svg': {
@@ -64,8 +65,7 @@ files = {
                 },
                 'other': {
                     'download': bundle / 'assets' / 'images' / 'svg' / 'other' / 'download.svg',
-                    'link': bundle / 'assets' / 'images' / 'svg' / 'other' / 'link.svg',
-                    'logo': bundle / 'assets' / 'images' / 'svg' / 'other' / 'logo.svg'
+                    'link': bundle / 'assets' / 'images' / 'svg' / 'other' / 'link.svg'
                 }
             }
         }
@@ -117,7 +117,8 @@ if not files['data']['history'].is_file():
         json.dump({}, file, indent = 2, ensure_ascii = False)
 
 # Константы
-placeholder = 'Strip2, AnalMedia, Rule34Video, XGroovy, PornoBomba'
+placeholder = 'Just paste link and download in one click!'
+x = 'Strip2, AnalMedia, Rule34Video, XGroovy, PornoBomba'
 
 # Для ядра
 chrome = '131'
@@ -128,7 +129,7 @@ retries = 5
 
 # Для интерфейса
 name = 'Deubaso Composifity'
-version = '2026.12.10.5'
+version = '2026.12.10.6'
 
 size_window = (1000, 600)
 size_preview = (534, 300)
@@ -152,7 +153,7 @@ length = size_window[0] - margin * 2
 def Window(window, title: str, name: str):
     '''Главное окно'''
     window.setWindowTitle(title)
-    window.setWindowIcon(QIcon(str(files['assets']['images']['svg']['other']['logo'])))
+    window.setWindowIcon(QIcon(str(files['assets']['images']['png']['logo'])))
     window.setFixedSize(size_window[0], size_window[1])
     window.setStyleSheet(f'''
         QMainWindow {{
@@ -194,7 +195,6 @@ class STYLES:
             border-radius: 4px;
 
             color: {colors['signal']['text']};
-            font: {files['assets']['fonts']['font_logs']};
             font-size: {font_big}px;
             padding: 2px;
         }}
@@ -317,21 +317,21 @@ class Settings_Layouts:
     buttons = {
         'github': {
             'geometry': [930, bottom, size_big, size_big],
-            'tooltip': 'Open GitHub repository',
+            'tooltip': 'GitHub repository',
             'icon': files['assets']['images']['svg']['buttons']['github'],
-            'link': 'https://github.com/Dinger-JC/Deubaso-Composifity'
+            'link': 'https://github.com/Vakkydex-JC/Deubaso-Composifity'
         },
         'telegram': {
             'geometry': [860, bottom, size_big, size_big],
-            'tooltip': 'Open Telegram channel',
+            'tooltip': 'Telegram channel',
             'icon': files['assets']['images']['svg']['buttons']['telegram'],
             'link': 'https://t.me/Jitus_Circus'
         },
         'tiktok': {
             'geometry': [790, bottom, size_big, size_big],
-            'tooltip': 'Open TikTok account',
+            'tooltip': 'TikTok account',
             'icon': files['assets']['images']['svg']['buttons']['tiktok'],
-            'link': 'https://www.tiktok.com/@dinger_jc'
+            'link': 'https://www.tiktok.com/@vakkydex_jc'
         },
         'info': {
             'geometry': [margin, bottom, size_big, size_big],

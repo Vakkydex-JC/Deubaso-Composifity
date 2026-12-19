@@ -1,6 +1,6 @@
 # Deubaso Composifity: main
-# Developer: Dinger_JC
-# Project: https://github.com/Dinger-JC/Deubaso-Composifity
+# Developer: Vakkydex_JC
+# Project: https://github.com/Vakkydex-JC/Deubaso-Composifity
 # Telegram channel: https://t.me/Jitus_Circus
 
 
@@ -67,8 +67,16 @@ class MAIN():
 
     def Block_Input(self):
         '''Блок строки ввода'''
+        tooltip = ('Supported sites: '
+            '\n• Strip2'
+            '\n• AnalMedia'
+            '\n• Rule34Video'
+            '\n• XGroovy'
+            '\n• PornoBomba')
+
         self.input = QLineEdit(self.window)
         self.input.setGeometry(margin, 95, length, size_big)
+        self.input.setToolTip(tooltip)
         self.input.setPlaceholderText('Insert link to video')
         self.input.returnPressed.connect(self.Thread_Get_All_Data)
         self.input.setStyleSheet(f'''
@@ -88,6 +96,8 @@ class MAIN():
                 background-color: {colors['tooltip']['fill']};
                 border-color: {colors['tooltip']['stroke']};
             }}
+            
+            {STYLES.tooltip}
         ''')
 
         icon = QLabel(self.input)
