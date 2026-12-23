@@ -19,7 +19,6 @@ log = Log()
 class HISTORY():
     '''Окно истории'''
     def __init__(self, parent_window):
-        '''Инициализация'''
         self.window = QMainWindow(parent_window)
 
         # Отрисовка

@@ -6,6 +6,7 @@
 
 
 # Стандартные библиотеки
+import html
 import re
 
 # Локальные модули
@@ -19,7 +20,6 @@ log = Log()
 class LOGS():
     '''Окно логов'''
     def __init__(self, parent_window):
-        '''Инициализация'''
         self.window = QMainWindow(parent_window)
 
         # Состояние
@@ -54,46 +54,40 @@ class LOGS():
             }}
         ''')
 
-        self.list = QListWidget(self.card)
+        self.list = QPlainTextEdit(self.card)
         self.list.setGeometry(10, 10, length - margin, 406)
-        self.list.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
-        self.list.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.list.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        self.list.setReadOnly(True)
+        self.list.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.list.setStyleSheet(f'''
-            QListWidget {{
+            QPlainTextEdit {{
                 {STYLES.empty}
-
+    
                 color: {colors['signal']['info']};
                 font-size: {font_small}px;
                 font-family: {files['assets']['fonts']['font_logs']};
+                padding: 0px 10px;
                 outline: 0;
             }}
-
-            QListWidget::item {{
-                border: none;
-                background: transparent;
-                padding: 0px 10px;
-            }}
-
-            QListWidget QScrollBar:vertical {{
+    
+            QPlainTextEdit QScrollBar:vertical {{
                 background: transparent;
                 width: 10px;
                 margin: 5px 2px;
             }}
-
-            QListWidget QScrollBar::handle:vertical {{
+    
+            QPlainTextEdit QScrollBar::handle:vertical {{
                 background: {colors['other']['press']};
                 border-radius: 4px;
                 min-height: 30px;
             }}
-
-            QListWidget QScrollBar::add-line:vertical,
-            QListWidget QScrollBar::sub-line:vertical {{
+    
+            QPlainTextEdit QScrollBar::add-line:vertical,
+            QPlainTextEdit QScrollBar::sub-line:vertical {{
                 height: 0px;
             }}
-
-            QListWidget QScrollBar::add-page:vertical,
-            QListWidget QScrollBar::sub-page:vertical {{
+    
+            QPlainTextEdit QScrollBar::add-page:vertical,
+            QPlainTextEdit QScrollBar::sub-page:vertical {{
                 background: transparent;
             }}
         ''')
@@ -111,7 +105,6 @@ class LOGS():
         self.button_session.setGeometry(510, bottom, 470, size_big)
         self.button_session.setCursor(Qt.CursorShape.PointingHandCursor)
         self.button_session.clicked.connect(lambda: self.Set_Filter('session'))
-
         self.Update_Buttons()
 
     def Update_Buttons(self):
@@ -174,23 +167,16 @@ class LOGS():
 
     def Add_Line(self, line: str):
         '''Добавление строки лога'''
-        def Color(value: str) -> QColor:
-            '''RGBA() -> QColor'''
-            value = value.strip()
-            if value.startswith('rgba'):
-                r, g, b, a = [part.strip() for part in value[5:-1].split(',')]
-                return QColor(int(r), int(g), int(b), round(255 * float(a)))
-            return QColor(value)
-
-        match = re.match(r'\[(.*?)\] \[(\w+)\] -> (.*)', line.strip())
+        match = re.match(r'^\[(.*?)\] \[(\w+)\] -> (.*)', line)
         if not match:
             return
 
         time, level, message = match.groups()
-        item = QListWidgetItem(f'[{time}] [{level}] -> {message}')
-        item.setForeground(QBrush(Color(colors['signal'].get(level.lower(), colors['signal']['info']))))
-        item.setSizeHint(QSize(0, size_small))
-        self.list.addItem(item)
+        color = colors['signal'].get(level.lower(), colors['signal']['info'])
+        raw_text = f'[{time}] [{level}] -> {message}'
+        text = html.escape(raw_text)
+
+        self.list.appendHtml(f'<span style="color: {color};">{text}</span>')
 
     def Rebuild(self):
         '''Пересборка списка'''
@@ -205,7 +191,8 @@ class LOGS():
 
         self.rows = len(lines)
         self.shown = self.filter
-        self.list.scrollToBottom()
+        scrollbar = self.list.verticalScrollBar()
+        scrollbar.setValue(scrollbar.maximum())
 
     def Update_Logs(self):
         '''Обновление логов'''
@@ -218,14 +205,16 @@ class LOGS():
             self.Rebuild()
 
         elif len(lines) > self.rows:
-            bottom = self.list.verticalScrollBar().value() >= self.list.verticalScrollBar().maximum() - 4
+            scrollbar = self.list.verticalScrollBar()
+            bottom = scrollbar.value() >= scrollbar.maximum() - 4
             for line in lines[self.rows:]:
                 self.Add_Line(line)
 
             self.rows = len(lines)
             self.grid = self.rows
+
             if bottom:
-                self.list.scrollToBottom()
+                scrollbar.setValue(scrollbar.maximum())
 
     def Show(self):
         '''Показ окна'''

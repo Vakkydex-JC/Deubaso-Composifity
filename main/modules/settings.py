@@ -23,7 +23,6 @@ log = Log()
 class SETTINGS():
     '''Окно настроек'''
     def __init__(self, parent_window):
-        '''Инициализация'''
         self.window = QMainWindow(parent_window)
         self.info = INFO(self.window)
         self.logs = LOGS(self.window)
@@ -35,12 +34,9 @@ class SETTINGS():
         self.Block_History()
         self.Block_Folder()
 
-        self.Button_Social(Settings_Layouts.buttons['github'])
-        self.Button_Social(Settings_Layouts.buttons['telegram'])
-        self.Button_Social(Settings_Layouts.buttons['tiktok'])
-        self.Button_Info(Settings_Layouts.buttons['info'])
-        self.Button_Logs(Settings_Layouts.buttons['logs'])
-        self.Button_Clear_History(Settings_Layouts.buttons['clear_history'])
+        self.Button_Info(LAYOUTS.settings_buttons['info'])
+        self.Button_Logs(LAYOUTS.settings_buttons['logs'])
+        self.Button_Clear_History(LAYOUTS.settings_buttons['clear_history'])
 
     def Show(self):
         '''Показ окна'''
@@ -62,15 +58,16 @@ class SETTINGS():
             {STYLES.tooltip}
         ''')
 
+        pixmap = QPixmap(str(blocks['icon'])).scaled(
+            size_icon,
+            Qt.KeepAspectRatio,
+            Qt.SmoothTransformation
+        )
         icon = QLabel(card)
         icon.setGeometry(10, 10, size_icon.width(), size_icon.height())
         icon.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         icon.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        icon.setPixmap(QPixmap(str(blocks['icon'])).scaled(
-            size_icon,
-            Qt.KeepAspectRatio,
-            Qt.SmoothTransformation
-        ))
+        icon.setPixmap(pixmap)
         icon.setStyleSheet(f'''
             QLabel {{
                 {STYLES.empty}
@@ -101,7 +98,7 @@ class SETTINGS():
 
     def Block_History(self):
         '''Блок истории'''
-        card = self.Block_Setting('History', Settings_Layouts.blocks['history'])
+        card = self.Block_Setting('History', LAYOUTS.settings_blocks['history'])
         size = (20, 20)
 
         text_right = QLabel('Show', card)
@@ -230,7 +227,7 @@ class SETTINGS():
                     json.dump(settings, file, indent = 2, ensure_ascii = False)
                 text_right.setText(new_path.replace('\\', '/'))
 
-        card = self.Block_Setting('The path of saved videos', Settings_Layouts.blocks['folder'])
+        card = self.Block_Setting('The path of saved videos', LAYOUTS.settings_blocks['folder'])
 
         text_right = QPushButton(settings['path'].replace('\\', '/'), card)
         text_right.setGeometry(488, 10, 462, size_small)
@@ -265,17 +262,6 @@ class SETTINGS():
             {STYLES.tooltip}
         ''')
         return button_body
-
-    def Button_Social(self, button: dict):
-        '''Кнопка с ссылкой'''
-        def Link():
-            '''Переход по ссылке'''
-            QDesktopServices.openUrl(QUrl(button['link']))
-
-        body = self.Button_Preset(button)
-
-        if button.get('link'):
-            body.clicked.connect(Link)
 
     def Button_Info(self, button: dict):
         '''Кнопка информации'''

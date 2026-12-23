@@ -16,18 +16,27 @@ log = Log()
 class INFO():
     '''Окно информации'''
     def __init__(self, parent_window):
-        '''Инициализация'''
         self.window = QMainWindow(parent_window)
 
         # Отрисовка
         Window(self.window, f'{name} - Info', 'Info')
 
         self.Info()
+        self.Buttons(LAYOUTS.social_buttons['github'])
+        self.Buttons(LAYOUTS.social_buttons['telegram'])
+        self.Buttons(LAYOUTS.social_buttons['tiktok'])
 
     def Info(self):
         '''Карточка'''
+        text = (
+            '© JITUS CIRCUS, 2026. The source code is licensed under the MIT License. Deubaso Composifity and the Jitus Circus logo are the property of Vakkydex_JC. All other trademarks, product names, and logos mentioned are the property of their respective owners.'
+            '\n\nThis is a modern app for downloading videos from 18+ websites. It downloads videos and previews in the best quality.'
+            '\n\nYou have the right to use and make unlimited copies of this application. The author does not provide or imply any guarantees. The author is not responsible for data loss, damages, loss of profits, or any other type of loss resulting from the use or inability to use this application.'
+            '\n\nAny suggestions, requests, or comments are welcome!'
+        )
+
         card = QFrame(self.window)
-        card.setGeometry(margin, 95, length, 486)
+        card.setGeometry(margin, 95, length, 416)
         card.setStyleSheet(f'''
             QFrame {{
                 background-color: {colors['other']['fill']};
@@ -36,16 +45,23 @@ class INFO():
             }}
         ''')
 
-        text = (
-            'Deubaso Composifity is Copyright© 2026 by Vakkydex_JC, All rights reserved'
-            '\n\nThis is a modern app for downloading videos from 18+ websites. It downloads videos and previews in the best quality.'
-            '\n\nYou have the right to use and make unlimited copies of this application. The author does not provide or imply any guarantees. The author is not responsible for data loss, damages, loss of profits, or any other type of loss resulting from the use or inability to use this application.'
-            '\n\nAny suggestions, requests, or comments are welcome!'
+        pixmap = QPixmap(str(files['assets']['images']['png']['logo'])).scaled(
+            245, 245,
+            Qt.KeepAspectRatio,
+            Qt.SmoothTransformation
         )
+        icon = QLabel(card)
+        icon.setGeometry(margin, margin, 250, 250)
+        icon.setPixmap(pixmap)
+        icon.setStyleSheet(f'''
+            QFrame {{
+                background: transparent;
+            }}
+        ''')
 
         title = QLabel(name, card)
-        title.setGeometry(margin, 20, 922, size_big)
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
+        title.setGeometry(margin * 2 + 250, 20, 654, size_big)
+        title.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         title.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         title.setStyleSheet(f'''
             QLabel {{
@@ -57,9 +73,9 @@ class INFO():
         ''')
 
         info = QLabel(text, card)
-        info.setGeometry(margin, 90, 922, 397)
+        info.setGeometry(margin * 2 + 250, 80, 654, 397)
         info.setWordWrap(True)
-        info.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+        info.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         info.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         info.setStyleSheet(f'''
             QLabel {{
@@ -69,6 +85,27 @@ class INFO():
                 font-size: {font_big}px;
             }}
         ''')
+
+    def Buttons(self, button: dict) -> QPushButton:
+        '''Кнопка'''
+        button_body = QPushButton('', self.window)
+        button_body.setGeometry(*button['geometry'])
+        button_body.setToolTip(button['tooltip'])
+        button_body.setIcon(QIcon(str(button['icon']).replace('\\', '/')))
+        button_body.setIconSize(size_icon)
+        button_body.setCursor(Qt.CursorShape.PointingHandCursor)
+        button_body.setStyleSheet(f'''
+            {STYLES.button}
+            {STYLES.button_hover}
+            {STYLES.button_pressed}
+            {STYLES.tooltip}
+        ''')
+
+        def Link():
+            '''Переход по ссылке'''
+            QDesktopServices.openUrl(QUrl(button['link']))
+
+        button_body.clicked.connect(Link)
 
     def Show(self):
         '''Показ окна'''

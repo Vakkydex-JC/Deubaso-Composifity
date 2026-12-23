@@ -118,7 +118,6 @@ if not files['data']['history'].is_file():
 
 # Константы
 placeholder = 'Just paste link and download in one click!'
-x = 'Strip2, AnalMedia, Rule34Video, XGroovy, PornoBomba'
 
 # Для ядра
 chrome = '131'
@@ -129,7 +128,7 @@ retries = 5
 
 # Для интерфейса
 name = 'Deubaso Composifity'
-version = '2026.12.10.6'
+version = '2026.12.23.0'
 
 size_window = (1000, 600)
 size_preview = (534, 300)
@@ -151,7 +150,7 @@ length = size_window[0] - margin * 2
 
 
 def Window(window, title: str, name: str):
-    '''Главное окно'''
+    '''Окно'''
     window.setWindowTitle(title)
     window.setWindowIcon(QIcon(str(files['assets']['images']['png']['logo'])))
     window.setFixedSize(size_window[0], size_window[1])
@@ -183,6 +182,7 @@ def Window(window, title: str, name: str):
 
 
 class STYLES:
+    '''QSS стили'''
     empty = '''
         background: transparent;
         border: none;
@@ -251,8 +251,9 @@ class STYLES:
 
 
 
-class Main_Layouts:
-    blocks = {
+class LAYOUTS:
+    '''Макеты'''
+    info_blocks = {
         'speed': {
             'geometry': [574, 280, 122, 80],
             'title': 'Speed'
@@ -279,7 +280,7 @@ class Main_Layouts:
         }
     }
 
-    buttons = {
+    main_buttons = {
         'download_video': {
             'geometry': [574, bottom, 264, size_big],
             'title': 'Download video',
@@ -300,8 +301,7 @@ class Main_Layouts:
         }
     }
 
-class Settings_Layouts:
-    blocks = {
+    settings_blocks = {
         'history': {
             'geometry': [margin, 95, length, size_big],
             'tooltip': 'Record link history',
@@ -314,25 +314,7 @@ class Settings_Layouts:
         }
     }
 
-    buttons = {
-        'github': {
-            'geometry': [930, bottom, size_big, size_big],
-            'tooltip': 'GitHub repository',
-            'icon': files['assets']['images']['svg']['buttons']['github'],
-            'link': 'https://github.com/Vakkydex-JC/Deubaso-Composifity'
-        },
-        'telegram': {
-            'geometry': [860, bottom, size_big, size_big],
-            'tooltip': 'Telegram channel',
-            'icon': files['assets']['images']['svg']['buttons']['telegram'],
-            'link': 'https://t.me/Jitus_Circus'
-        },
-        'tiktok': {
-            'geometry': [790, bottom, size_big, size_big],
-            'tooltip': 'TikTok account',
-            'icon': files['assets']['images']['svg']['buttons']['tiktok'],
-            'link': 'https://www.tiktok.com/@vakkydex_jc'
-        },
+    settings_buttons = {
         'info': {
             'geometry': [margin, bottom, size_big, size_big],
             'tooltip': 'Info',
@@ -348,5 +330,26 @@ class Settings_Layouts:
             'tooltip': 'Clear history',
             'icon': files['assets']['images']['svg']['buttons']['trash'],
             'command': 'clear'
+        }
+    }
+
+    social_buttons = {
+        'github': {
+            'geometry': [margin, bottom, size_big, size_big],
+            'tooltip': 'GitHub repository',
+            'icon': files['assets']['images']['svg']['buttons']['github'],
+            'link': 'https://github.com/Vakkydex-JC/Deubaso-Composifity'
+        },
+        'telegram': {
+            'geometry': [margin * 2 + size_big, bottom, size_big, size_big],
+            'tooltip': 'Telegram channel',
+            'icon': files['assets']['images']['svg']['buttons']['telegram'],
+            'link': 'https://t.me/Jitus_Circus'
+        },
+        'tiktok': {
+            'geometry': [margin * 3 + size_big * 2, bottom, size_big, size_big],
+            'tooltip': 'TikTok account',
+            'icon': files['assets']['images']['svg']['buttons']['tiktok'],
+            'link': 'https://www.tiktok.com/@vakkydex_jc'
         }
     }

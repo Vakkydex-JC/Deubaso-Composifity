@@ -20,7 +20,6 @@ log = Log()
 class MAIN():
     '''Главное окно'''
     def __init__(self, core):
-        '''Инициализация'''
         self.window = QMainWindow()
         self.core = core
         self.settings = SETTINGS(self.window)
@@ -35,16 +34,16 @@ class MAIN():
 
         self.Block_Progress_Bar()
 
-        self.speed = self.Block_Info(Main_Layouts.blocks['speed'])
-        self.max_speed = self.Block_Info(Main_Layouts.blocks['max_speed'])
-        self.size = self.Block_Info(Main_Layouts.blocks['size'])
-        self.quality = self.Block_Info(Main_Layouts.blocks['quality'])
-        self.fps = self.Block_Info(Main_Layouts.blocks['fps'])
-        self.duration = self.Block_Info(Main_Layouts.blocks['duration'])
+        self.speed = self.Block_Info(LAYOUTS.info_blocks['speed'])
+        self.max_speed = self.Block_Info(LAYOUTS.info_blocks['max_speed'])
+        self.size = self.Block_Info(LAYOUTS.info_blocks['size'])
+        self.quality = self.Block_Info(LAYOUTS.info_blocks['quality'])
+        self.fps = self.Block_Info(LAYOUTS.info_blocks['fps'])
+        self.duration = self.Block_Info(LAYOUTS.info_blocks['duration'])
 
-        self.Button_Download_Video(Main_Layouts.buttons['download_video'])
-        self.Button_Stop(Main_Layouts.buttons['stop'])
-        self.Button_Settings(Main_Layouts.buttons['settings'])
+        self.Button_Download_Video(LAYOUTS.main_buttons['download_video'])
+        self.Button_Stop(LAYOUTS.main_buttons['stop'])
+        self.Button_Settings(LAYOUTS.main_buttons['settings'])
 
         self.Block_Preview()
 
@@ -100,20 +99,22 @@ class MAIN():
             {STYLES.tooltip}
         ''')
 
+        pixmap = QPixmap(str(files['assets']['images']['svg']['other']['link']))
         icon = QLabel(self.input)
         icon.setGeometry(11, 11, size_icon.width(), size_icon.height())
-        icon.setPixmap(QPixmap(str(files['assets']['images']['svg']['other']['link'])))
+        icon.setPixmap(pixmap)
         icon.setScaledContents(True)
 
     def Text_Content(self, title: str):
         '''Блок названия контента'''
-        icon = QLabel(self.window)
-        icon.setGeometry(21, 165, 44, 44)
-        icon.setPixmap(QPixmap(str(files['assets']['images']['svg']['other']['download'])).scaled(
+        pixmap = QPixmap(str(files['assets']['images']['svg']['other']['download'])).scaled(
             44, 44,
             Qt.KeepAspectRatio,
             Qt.SmoothTransformation
-        ))
+        )
+        icon = QLabel(self.window)
+        icon.setGeometry(21, 165, 44, 44)
+        icon.setPixmap(pixmap)
 
         text = QLabel(title, self.window)
         text.setGeometry(85, 160, 895, 30)
@@ -350,12 +351,12 @@ class MAIN():
         ''')
 
         # Подгон размера
-        scaled_pixmap = QPixmap(str(files['assets']['images']['png']['preview'])).scaled(
+        pixmap = QPixmap(str(files['assets']['images']['png']['preview'])).scaled(
             QSize(size_preview[0], size_preview[1]),
             Qt.AspectRatioMode.KeepAspectRatio,
             Qt.TransformationMode.SmoothTransformation
         )
-        self.image.setPixmap(scaled_pixmap)
+        self.image.setPixmap(pixmap)
 
         # Название сайта
         self.site_label = QLabel(preview)
@@ -388,6 +389,11 @@ class MAIN():
         vignette.setGraphicsEffect(self.vignette_effect)
 
         # Иконка
+        icon_pixmap = QPixmap(str(files['assets']['images']['svg']['other']['download'])).scaled(
+            size_icon,
+            Qt.KeepAspectRatio,
+            Qt.SmoothTransformation
+        )
         icon = QLabel(preview)
         icon.setGeometry(
             (size_preview[0] - size_big) // 2,
@@ -397,11 +403,7 @@ class MAIN():
         )
         icon.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         icon.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        icon.setPixmap(QPixmap(str(files['assets']['images']['svg']['other']['download'])).scaled(
-            size_icon,
-            Qt.KeepAspectRatio,
-            Qt.SmoothTransformation
-        ))
+        icon.setPixmap(icon_pixmap)
         icon.setStyleSheet(f'''
             QLabel {{
                 background-color: {colors['other']['fill']};

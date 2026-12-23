@@ -58,7 +58,6 @@ class SIGNALS(QObject):
 class CORE:
     '''Ядро'''
     def __init__(self):
-        '''Инициализация'''
         self.signals = SIGNALS()
         self.Reset()
 
