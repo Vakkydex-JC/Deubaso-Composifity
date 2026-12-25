@@ -67,7 +67,8 @@ files = {
                     'download': bundle / 'assets' / 'images' / 'svg' / 'other' / 'download.svg',
                     'link': bundle / 'assets' / 'images' / 'svg' / 'other' / 'link.svg'
                 }
-            }
+            },
+            'icon': bundle / 'assets' / 'images' / 'icon.ico'
         }
     },
     'bin': {
@@ -128,7 +129,7 @@ retries = 5
 
 # Для интерфейса
 name = 'Deubaso Composifity'
-version = '2026.12.23.0'
+version = '2026.12.25.0'
 
 size_window = (1000, 600)
 size_preview = (534, 300)
