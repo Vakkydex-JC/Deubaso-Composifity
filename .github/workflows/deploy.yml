@@ -38,14 +38,13 @@ jobs:
 
       - name: Build
         run: >-
-          pyinstaller --noconfirm --clean --onefile --windowed
-          --icon="main\assets\images\icon.ico"
+          pyinstaller
+          --noconfirm --clean --onefile --windowed
           --name Deubaso-Composifity
-          --paths main/modules
-          --paths main/assets/config
+          --icon="main\assets\images\icon.ico" --version-file="version_info.txt"
+          --paths main/modules --paths main/assets/config
           --add-data "main/assets;assets"
-          --add-binary "main/bin/ffmpeg.exe;bin"
-          --add-binary "main/bin/ffprobe.exe;bin"
+          --add-binary "main/bin/ffmpeg.exe;bin" --add-binary "main/bin/ffprobe.exe;bin"
           main/modules/initialization.py
 
       - name: Release
