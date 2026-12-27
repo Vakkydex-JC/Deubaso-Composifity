@@ -125,11 +125,10 @@ chrome = '131'
 tags_quality = ('4k', '2k', '1080p', '720p', '640p', '480p', '360p', '240p', '144p')
 factor = {'KiB': 1_024, 'MiB': 1_048_576, 'GiB': 1_073_741_824}
 timeout = 30
-retries = 5
 
 # Для интерфейса
 name = 'Deubaso Composifity'
-version = '2026.12.25.1'
+version = '2026.12.27.0'
 
 size_window = (1000, 600)
 size_preview = (534, 300)

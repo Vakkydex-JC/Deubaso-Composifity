@@ -1,8 +1,8 @@
 {
   "strip2": {
-    "link": "https://vps402.strip2.co/video/17627813/?Li=&Lii=17627813&Lt=&Sn=",
+    "link": "https://vps402.strip2.co/video/21837558/?Li=1121268559&Lii=21837558&Lt=42&Sn=234",
     "domain": "vps402.strip2.co",
-    "preview_pattern": "https://ru-xts\\.spac\\.me/tfil/[^\"']+\\.jpg",
+    "preview_pattern": "https://(ru|inf)-xts\\.spac\\.me/tfil/[^\"']+\\.jpg",
     "tags_pattern": "div[id^=\"xxx_cats_\"] span[itemprop=\"genre\"] a",
     "title": "\\s*[-–—]\\s*Strip2\\.co\\s*$"
   },

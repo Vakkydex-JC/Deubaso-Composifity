@@ -60,7 +60,7 @@ class INFO():
         ''')
 
         title = QLabel(name, card)
-        title.setGeometry(margin * 2 + 250, 20, 654, size_big)
+        title.setGeometry(margin * 2 + 250, 15, 654, size_big)
         title.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         title.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         title.setStyleSheet(f'''
@@ -73,7 +73,7 @@ class INFO():
         ''')
 
         info = QLabel(text, card)
-        info.setGeometry(margin * 2 + 250, 80, 654, 397)
+        info.setGeometry(margin * 2 + 250, 75, 654, 397)
         info.setWordWrap(True)
         info.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         info.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
