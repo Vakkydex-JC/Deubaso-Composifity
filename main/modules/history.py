@@ -11,6 +11,8 @@ import json
 # Локальные модули
 from config import *
 from logger import Log
+from styles import STYLES
+from window import *
 
 log = Log()
 

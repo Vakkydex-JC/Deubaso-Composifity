@@ -4,11 +4,11 @@
 
 <h1>Deubaso Composifity</h1>
 
-Downloader videos from 18+ websites
+Adult video downloader
 <br>
 Downloads videos and previews in the best quality
 
-<img src = "readme/logo.png" alt = "Logo">
+<img src = "main/assets/images/png/logo.png" alt = "Logo">
 
 <br>
 

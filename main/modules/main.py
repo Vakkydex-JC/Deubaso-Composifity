@@ -12,6 +12,8 @@ import threading
 from config import *
 from logger import Log
 from settings import SETTINGS
+from styles import STYLES
+from window import *
 
 log = Log()
 
@@ -24,26 +26,29 @@ class MAIN():
         self.core = core
         self.settings = SETTINGS(self.window)
 
+        # Константы
+        self.placeholder = 'Just paste link and download in one click!'
+
         # Отрисовка
         Window(self.window, f'{name} - Download', name)
 
         self.Block_Input()
 
-        self.title = self.Text_Content(placeholder)
+        self.title = self.Text_Content(self.placeholder)
         self.status = self.Text_Status()
 
         self.Block_Progress_Bar()
 
-        self.speed = self.Block_Info(LAYOUTS.info_blocks['speed'])
-        self.max_speed = self.Block_Info(LAYOUTS.info_blocks['max_speed'])
-        self.size = self.Block_Info(LAYOUTS.info_blocks['size'])
-        self.quality = self.Block_Info(LAYOUTS.info_blocks['quality'])
-        self.fps = self.Block_Info(LAYOUTS.info_blocks['fps'])
-        self.duration = self.Block_Info(LAYOUTS.info_blocks['duration'])
+        self.speed = self.Block_Info(STYLES.info_blocks['speed'])
+        self.max_speed = self.Block_Info(STYLES.info_blocks['max_speed'])
+        self.size = self.Block_Info(STYLES.info_blocks['size'])
+        self.quality = self.Block_Info(STYLES.info_blocks['quality'])
+        self.fps = self.Block_Info(STYLES.info_blocks['fps'])
+        self.duration = self.Block_Info(STYLES.info_blocks['duration'])
 
-        self.Button_Download_Video(LAYOUTS.main_buttons['download_video'])
-        self.Button_Stop(LAYOUTS.main_buttons['stop'])
-        self.Button_Settings(LAYOUTS.main_buttons['settings'])
+        self.Button_Download_Video(STYLES.main_buttons['download_video'])
+        self.Button_Stop(STYLES.main_buttons['stop'])
+        self.Button_Settings(STYLES.main_buttons['settings'])
 
         self.Block_Preview()
 
@@ -525,7 +530,7 @@ class MAIN():
         self.progress_bar.setValue(0)
 
         self.site_label.hide()
-        self.title.setText(placeholder)
+        self.title.setText(self.placeholder)
 
         self.speed.setText('-')
         self.max_speed.setText('-')

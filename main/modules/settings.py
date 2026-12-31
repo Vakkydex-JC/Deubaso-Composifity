@@ -15,6 +15,8 @@ from history import HISTORY
 from info import INFO
 from logger import Log
 from logs import LOGS
+from styles import STYLES
+from window import *
 
 log = Log()
 
@@ -34,9 +36,9 @@ class SETTINGS():
         self.Block_History()
         self.Block_Folder()
 
-        self.Button_Info(LAYOUTS.settings_buttons['info'])
-        self.Button_Logs(LAYOUTS.settings_buttons['logs'])
-        self.Button_Clear_History(LAYOUTS.settings_buttons['clear_history'])
+        self.Button_Info(STYLES.settings_buttons['info'])
+        self.Button_Logs(STYLES.settings_buttons['logs'])
+        self.Button_Clear_History(STYLES.settings_buttons['clear_history'])
 
     def Show(self):
         '''Показ окна'''
@@ -98,7 +100,7 @@ class SETTINGS():
 
     def Block_History(self):
         '''Блок истории'''
-        card = self.Block_Setting('History', LAYOUTS.settings_blocks['history'])
+        card = self.Block_Setting('History', STYLES.settings_blocks['history'])
         size = (20, 20)
 
         text_right = QLabel('Show', card)
@@ -227,7 +229,7 @@ class SETTINGS():
                     json.dump(settings, file, indent = 2, ensure_ascii = False)
                 text_right.setText(new_path.replace('\\', '/'))
 
-        card = self.Block_Setting('The path of saved videos', LAYOUTS.settings_blocks['folder'])
+        card = self.Block_Setting('The path of saved videos', STYLES.settings_blocks['folder'])
 
         text_right = QPushButton(settings['path'].replace('\\', '/'), card)
         text_right.setGeometry(488, 10, 462, size_small)

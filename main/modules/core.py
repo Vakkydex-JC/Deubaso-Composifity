@@ -61,6 +61,11 @@ class CORE:
         self.signals = SIGNALS()
         self.Reset()
 
+        # Константы
+        self.chrome = '131'
+        self.tags_quality = ('4k', '2k', '1080p', '720p', '640p', '480p', '360p', '240p', '144p')
+        self.timeout = 30
+
     def Convert_Bytes(self, value: int = 0, units: str = '') -> str:
         '''Конвертация байтов'''
         if value is None or value == 0:
@@ -147,7 +152,7 @@ class CORE:
 
         # Заголовки HTTP-запросов
         headers = {
-            'sec-ch-ua': f'"Not_A Brand";v="8", "Chromium";v="{chrome}", "Google Chrome";v="{chrome}"', # Движок
+            'sec-ch-ua': f'"Not_A Brand";v="8", "Chromium";v="{self.chrome}", "Google Chrome";v="{self.chrome}"', # Движок
             'sec-ch-ua-mobile': '?0', # Платформа
             'sec-ch-ua-platform': '"Windows"', # ОС
             'upgrade-insecure-requests': '1', # Просьба о защите
@@ -170,7 +175,7 @@ class CORE:
             'outtmpl': self.cache_video_name, # Путь сохраняемого файла
             'format': 'bestvideo+bestaudio/best', # Качество видео
             'merge_output_format': 'mp4', # Формат после загрузки
-            'socket_timeout': timeout, # Время ожидания ответа от сервера (в секундах)
+            'socket_timeout': self.timeout, # Время ожидания ответа от сервера (в секундах)
             'sleep_interval': 0, # Минимальная случайная пауза между загрузками (в секундах)
             'max_sleep_interval': 2, # Максимальная случайная пауза между запросами (в секундах)
             'retries': 5, # Количество попыток переподключения при ошибке загрузки файла
@@ -202,7 +207,7 @@ class CORE:
     def Generate_User_Agent(self) -> str:
         '''Генерация случайного браузера'''
         patch_version = secrets.choice([33, 69, 70, 71, 85, 86, 87, 108, 109, 110, 139, 140, 141, 204, 205, 206, 264, 265, 266, 267])
-        chrome_version = f'{chrome}.0.6778.{patch_version}'
+        chrome_version = f'{self.chrome}.0.6778.{patch_version}'
         user_agent = f'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_version} Safari/537.36'
         return user_agent
 
@@ -295,7 +300,7 @@ class CORE:
             if not self.Update_Config(url):
                 return False
 
-            self.response = requests.get(url, impersonate = f'chrome{chrome}', timeout = timeout)
+            self.response = requests.get(url, impersonate = f'chrome{self.chrome}', timeout = self.timeout)
             self.page = BeautifulSoup(self.response.text, 'html.parser')
 
             if not self.Check_Link():
@@ -345,11 +350,11 @@ class CORE:
 
         elif domain == sites['rule34video']['domain']:
             source = self.page.select('a.tag_item')
-            self.video = next((node.get('href') for tag in tags_quality for node in source if tag in node.text.lower()), '')
+            self.video = next((node.get('href') for tag in self.tags_quality for node in source if tag in node.text.lower()), '')
 
         elif domain == sites['xgroovy']['domain']:
             source = self.page.select('source')
-            self.video = next((node.get('src') for tag in tags_quality for node in source if node.get('title') == tag), '')
+            self.video = next((node.get('src') for tag in self.tags_quality for node in source if node.get('title') == tag), '')
 
         elif domain == sites['pornobomba']['domain']:
             source = re.findall(r'https?://[^\s"\'<>]+?/get_file/\d+/[0-9a-f]+/\d+/\d+/\d+\.mp4/?', str(self.page))
@@ -376,7 +381,7 @@ class CORE:
             pattern = sites[self.site]['preview_pattern']
 
             if '{tag}' in pattern:
-                for tag in tags_quality:
+                for tag in self.tags_quality:
                     match = re.search(pattern.replace('{tag}', re.escape(tag)), str(self.page))
                     if match:
                         image = match.group(0)
@@ -389,7 +394,7 @@ class CORE:
                     best = re.sub(r'_m(\.mp4\.jpg)$', r'\1', image)
                     image = best
 
-            self.preview = requests.get(image, impersonate = f'chrome{chrome}', timeout = timeout).content
+            self.preview = requests.get(image, impersonate = f'chrome{self.chrome}', timeout = self.timeout).content
             with Image.open(BytesIO(self.preview)) as preview:
                 preview.save(self.cache_preview_name)
 

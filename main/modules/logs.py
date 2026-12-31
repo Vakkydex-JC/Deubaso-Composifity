@@ -12,6 +12,8 @@ import re
 # Локальные модули
 from config import *
 from logger import Log
+from styles import STYLES
+from window import *
 
 log = Log()
 
@@ -95,14 +97,14 @@ class LOGS():
     def Button_All(self):
         '''Кнопка всех логов'''
         self.button_all = QPushButton('All', self.window)
-        self.button_all.setGeometry(margin, bottom, 470, size_big)
+        self.button_all.setGeometry(margin, size_window[1] - 70, 470, size_big)
         self.button_all.setCursor(Qt.CursorShape.PointingHandCursor)
         self.button_all.clicked.connect(lambda: self.Set_Filter('all'))
 
     def Button_Session(self):
         '''Кнопка текущей сессии'''
         self.button_session = QPushButton('Session', self.window)
-        self.button_session.setGeometry(510, bottom, 470, size_big)
+        self.button_session.setGeometry(510, size_window[1] - 70, 470, size_big)
         self.button_session.setCursor(Qt.CursorShape.PointingHandCursor)
         self.button_session.clicked.connect(lambda: self.Set_Filter('session'))
         self.Update_Buttons()

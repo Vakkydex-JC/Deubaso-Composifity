@@ -8,6 +8,8 @@
 # Локальные модули
 from config import *
 from logger import Log
+from styles import STYLES
+from window import *
 
 log = Log()
 
@@ -22,15 +24,15 @@ class INFO():
         Window(self.window, f'{name} - Info', 'Info')
 
         self.Info()
-        self.Buttons(LAYOUTS.social_buttons['github'])
-        self.Buttons(LAYOUTS.social_buttons['telegram'])
-        self.Buttons(LAYOUTS.social_buttons['tiktok'])
+        self.Buttons(STYLES.social_buttons['github'])
+        self.Buttons(STYLES.social_buttons['telegram'])
+        self.Buttons(STYLES.social_buttons['tiktok'])
 
     def Info(self):
         '''Карточка'''
         text = (
-            '© JITUS CIRCUS, 2026. The source code is licensed under the MIT License. Deubaso Composifity and the Jitus Circus logo are the property of Vakkydex_JC. All other trademarks, product names, and logos mentioned are the property of their respective owners.'
-            '\n\nThis is a modern app for downloading videos from 18+ websites. It downloads videos and previews in the best quality.'
+            '© JITUS CIRCUS, 2026–2027. The source code is licensed under the MIT License. Deubaso Composifity and the Jitus Circus logo are the property of Vakkydex_JC. All other trademarks, product names, and logos mentioned are the property of their respective owners.'
+            '\n\nAdult video downloader. It downloads videos and previews in the best quality.'
             '\n\nYou have the right to use and make unlimited copies of this application. The author does not provide or imply any guarantees. The author is not responsible for data loss, damages, loss of profits, or any other type of loss resulting from the use or inability to use this application.'
             '\n\nAny suggestions, requests, or comments are welcome!'
         )
